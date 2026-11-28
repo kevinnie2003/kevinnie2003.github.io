@@ -25,9 +25,9 @@
 <meta name="twitter:image" content="https://kevinnie2003.github.io/assets/img/og/home.zh.jpg" />
 <meta name="theme-color" content="#A9D8F5" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2034%2030%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2221%22%20rx%3D%2215%22%20ry%3D%228.5%22%20fill%3D%22%23FFD447%22/%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%228%22%20fill%3D%22%23FFD447%22/%3E%3Cpath%20d%3D%22M2%2012%20q%202%20-3%205%20-1%20q%20-2%202%20-5%201z%22%20fill%3D%22%23F08A24%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229.5%22%20r%3D%221.3%22%20fill%3D%22%233A2E29%22/%3E%3Cpath%20d%3D%22M23%2018%20q%206%20-3%208%202%22%20stroke%3D%22%23E9A800%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=5f3ed09d" />
-<link rel="stylesheet" href="assets/css/forge.css?v=5f3ed09d" />
-<link rel="stylesheet" href="assets/css/site.css?v=5f3ed09d" />
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=79ea0b23" />
+<link rel="stylesheet" href="assets/css/forge.css?v=79ea0b23" />
+<link rel="stylesheet" href="assets/css/site.css?v=79ea0b23" />
 </head>
 <body>
 <a class="skip" href="#content">跳到正文</a>
@@ -109,6 +109,10 @@
     <article class="panel feature">
       <div><div class="shot"><img src="assets/img/projects/coffee-banner.webp" alt="咖啡伴侣横幅" loading="lazy" /></div><div class="thumbs"><img src="assets/img/projects/coffee-ai.webp" alt="游戏里的 AI 陪玩" loading="lazy" /><img src="assets/img/projects/coffee-route.webp" alt="剧情路线图" loading="lazy" /></div></div>
       <div><h3>咖啡伴侣</h3><p class="when">2026.10 – 至今</p><ul class="list"><li>基于 <strong>BepInEx / Harmony</strong> 独立开发 Unity RPG《活侠传》Mod，C# <strong>5 万行</strong>（<strong>260+ 个运行时补丁</strong>），包含基于 <strong>2,200+ 个反编译 Lua 剧情脚本</strong>的路线图与剧情流程图、Lua 记录重放式随时存档、数值编辑等功能；<strong>一个月发布 90+ 个版本</strong>，支持 <strong>5 种语言</strong>，GitHub <strong>130 star</strong>，下载 <strong>4 万+</strong>。</li><li>开发游戏内 <strong>Tool-Calling 攻略 Agent</strong>：<strong>15 个工具</strong>检索由剧本解析出的知识库（分岔条件、<strong>1,000+ 剧情旗标</strong>的读写索引、每条路线的数值合计）与实时存档；<strong>11 位角色人设</strong>以各自口吻作答，支持 <strong>3 档剧透</strong>，修改存档须玩家确认；另设事件驱动的<strong>主动陪玩</strong>，游戏事件经<strong>筛选、合并、去重、冷却与 token 预算</strong>后才发起无工具短请求实时点评。</li><li>搭建 <strong>20 题评测集</strong>与逐轮调试记录，据此修正检索排序、工具覆盖和提示词规则（普通模式 <strong>15/20</strong>，深度模式 <strong>18/20</strong>）；通过固定提示词前缀、长对话定点压缩成摘要、思考块原样回传，使<strong>提示词缓存命中率达 80–86%</strong>。</li></ul><div class="chips"><span>C#</span><span>Unity</span><span>BepInEx</span><span>Harmony</span><span>Tool Calling</span><span>LLM Agents</span><span>Evaluation</span><span>Prompt Caching</span></div><div class="links"><a class="btn main" href="https://github.com/kevinnie2003/LOMAssistant">GitHub</a><a class="btn" href="writing/two-weeks-seventy-releases.zh.html">怎么做出来的</a></div></div>
+    </article>
+    <article class="panel feature">
+      <div><div class="shot"><img src="assets/img/projects/storyteller-ipad.webp" alt="iPad 上的说书人魔典" loading="lazy" /></div><div class="thumbs"><img src="assets/img/projects/storyteller-player.webp" alt="玩家手机：选人、收信息、看角色" loading="lazy" /><img src="assets/img/projects/storyteller-end.webp" alt="玩家手机：角色表、胜负和复盘" loading="lazy" /></div></div>
+      <div><h3>说书人普拉斯</h3><p class="when">2026.11 – 至今</p><ul class="list"><li>基于开源 SwiftUI iPad 应用 <a href="https://github.com/txstc55/storytellerplus">txstc55/storytellerplus</a> 二次开发，把它<strong>移植成网页版</strong>的《血染钟楼》线下说书人魔典（<strong>React 19 + TypeScript + Vite + zustand</strong>），覆盖剧本导入、配版、发角色、夜晚顺序、提名投票、计时、存档与复盘；适配手机、平板和电脑，做成 <strong>PWA</strong>，可添加到主屏幕并<strong>离线使用</strong>。</li><li>新增<strong>说书人联机</strong>：线下对局时玩家用手机输入房间号入座，夜里的信息、选人和能力发动都直接发到手机上，不用闭眼；中转服务跑在 <strong>Cloudflare Workers + Durable Objects</strong> 上（WebSocket，<strong>每个房间一个 Durable Object</strong>），并用 <strong>WebCrypto 自己实现 Web Push</strong>（VAPID 与 aes128gcm 加密），没有用第三方库。</li><li>接入 <strong>AI 配版、AI 说书人顾问、AI 复盘长图</strong>，剧本也可以拍照交给 AI 识别；支持 Claude、OpenAI、Gemini、DeepSeek 等多家模型，<strong>API Key 只存在浏览器里</strong>；用 GitHub Actions 自动部署到 GitHub Pages。</li></ul><div class="chips"><span>React</span><span>TypeScript</span><span>PWA</span><span>Cloudflare Workers</span><span>Durable Objects</span><span>WebSocket</span><span>Web Push</span><span>LLM</span></div><div class="links"><a class="btn main" href="https://github.com/kevinnie2003/storytellerplus">GitHub</a><a class="btn" href="https://kevinnie2003.github.io/storytellerplus/">在线试用</a></div></div>
     </article>
     <article class="panel feature">
       <div><h3>RogueForge</h3><p class="when">2026.5 – 2026.6</p><ul class="list"><li>独立开发 <strong>AI-Native 肉鸽卡牌游戏</strong>，由 LLM 在对局中实时生成卡牌、敌人、事件、房间规则、角色 <strong>5 类内容</strong>；每类内容都走同一条「<strong>生成—校验—修复—重试</strong>」管线，保证 AI 产出可玩、数值平衡。</li><li>让 <strong>LLM 只组合预定义效果与文案</strong>、不介入确定性战斗逻辑，并对生成内容做<strong>结构 / 机制白名单 / 数值预算</strong>三重校验：超标数值<strong>自动裁剪</strong>，非法结构<strong>带原因打回重试</strong>。</li><li>用真实《杀戮尖塔》卡牌数据做 <strong>few-shot 参考</strong>并<strong>校准数值预算</strong>（使 <strong>80%+</strong> 原版卡落入各自档位）；配套<strong>评测面板</strong>统计每次生成的接受 / 修复 / 拒绝比例，实测 <strong>2,658</strong> 个候选约 <strong>95%</strong> 可直接使用。卡片中嵌入了游戏所用的校验器，可直接试用。</li></ul><div class="shot"><img src="assets/img/projects/rogueforge.webp" alt="RogueForge 的战斗画面" loading="lazy" /></div><div class="chips"><span>LLM</span><span>Procedural Generation</span><span>Validation Pipelines</span><span>Game Design</span><span>Evaluation</span></div><div class="links"><a class="btn main" href="https://github.com/kevinnie2003/rogueforge">GitHub</a><a class="btn" href="writing/vibes-with-extra-steps.zh.html">怎么做出来的</a></div></div>
@@ -273,9 +277,9 @@
   <p class="bye">欢迎扩列～</p>
   <nav><a href="mailto:kevinnie2003@gmail.com">邮箱</a><a href="https://github.com/kevinnie2003">GitHub</a><a href="https://linkedin.com/in/mingxuan-nie">LinkedIn</a><a href="https://steamcommunity.com/id/kevinnie03/">Steam</a><a href="https://www.xiaoheihe.cn/app/user/profile/11356239">小黑盒</a><a href="https://space.bilibili.com/167880864">B 站</a><a href="https://bgm.tv/user/xiaoyaya">Bangumi</a></nav>
 </footer>
-<script src="assets/js/forge-data.js?v=5f3ed09d"></script>
-<script src="assets/js/forge.js?v=5f3ed09d"></script>
-<script src="assets/js/site.js?v=5f3ed09d"></script>
+<script src="assets/js/forge-data.js?v=79ea0b23"></script>
+<script src="assets/js/forge.js?v=79ea0b23"></script>
+<script src="assets/js/site.js?v=79ea0b23"></script>
 <script>window.goatcounter={referrer:function(r){try{var s=sessionStorage.getItem("kn-ref");if(s!==null){sessionStorage.removeItem("kn-ref");return s}}catch(e){}return r}};</script>
 <script data-goatcounter="https://kevinnie2003.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

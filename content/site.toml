@@ -76,6 +76,7 @@ email = "发邮件给我"
 
 [zh.project_ui]
 how = "怎么做出来的"
+demo = "在线试用"
 
 [zh.games_ui]
 played = "玩过的游戏"
@@ -184,6 +185,7 @@ email = "Email me"
 
 [en.project_ui]
 how = "How it was built"
+demo = "Try it"
 
 [en.games_ui]
 played = "games played"
@@ -403,6 +405,34 @@ bullets = [
   '''Independently developed a <strong>50K-line C#</strong> mod for the Unity RPG <em>Legend of Mortal</em> on <strong>BepInEx/Harmony</strong> (<strong>260+ runtime patches</strong>), adding a story route map and flowcharts parsed from <strong>2,200+ decompiled Lua scripts</strong>, save-anywhere via Lua record-and-replay, and a stat editor; shipped <strong>90+ releases in a month</strong> in <strong>5 languages</strong>, with <strong>130 stars</strong> and <strong>40,000+ downloads</strong>.''',
   '''Built an in-game <strong>tool-calling AI agent</strong>: <strong>15 tools</strong> query a knowledge base built from the parsed scripts (branch conditions, a read/write index for <strong>1,000+ story flags</strong>, per-route stat totals) plus the live save; <strong>11 character personas</strong> answer in their own voice under <strong>3 spoiler levels</strong>, and any edit to the game state applies only after the player confirms; an event-driven <strong>proactive companion</strong> comments in real time, sending a short tool-free request only after game events pass <strong>filtering, merging, deduplication, cooldown and a token budget</strong>.''',
   '''Built a <strong>20-question graded eval harness</strong> with per-turn debug traces, and used it to fix retrieval ranking, tool coverage, and prompt rules (<strong>15/20</strong> in standard mode, <strong>18/20</strong> in deep mode); kept a stable prompt prefix, compressed long chats into a summary at fixed points, and passed thinking blocks back unchanged, for an <strong>80–86% prompt cache hit rate</strong>.''',
+]
+
+[[projects]]
+id = "storyteller"
+featured = true
+images = ["storyteller-ipad.webp", "storyteller-player.webp", "storyteller-end.webp"]
+github = "https://github.com/kevinnie2003/storytellerplus"
+demo = "https://kevinnie2003.github.io/storytellerplus/"
+tags = ["React", "TypeScript", "PWA", "Cloudflare Workers", "Durable Objects", "WebSocket", "Web Push", "LLM"]
+
+[projects.zh]
+name = "说书人普拉斯"
+period = "2026.11 – 至今"
+alt = ["iPad 上的说书人魔典", "玩家手机：选人、收信息、看角色", "玩家手机：角色表、胜负和复盘"]
+bullets = [
+  '''基于开源 SwiftUI iPad 应用 <a href="https://github.com/txstc55/storytellerplus">txstc55/storytellerplus</a> 二次开发，把它<strong>移植成网页版</strong>的《血染钟楼》线下说书人魔典（<strong>React 19 + TypeScript + Vite + zustand</strong>），覆盖剧本导入、配版、发角色、夜晚顺序、提名投票、计时、存档与复盘；适配手机、平板和电脑，做成 <strong>PWA</strong>，可添加到主屏幕并<strong>离线使用</strong>。''',
+  '''新增<strong>说书人联机</strong>：线下对局时玩家用手机输入房间号入座，夜里的信息、选人和能力发动都直接发到手机上，不用闭眼；中转服务跑在 <strong>Cloudflare Workers + Durable Objects</strong> 上（WebSocket，<strong>每个房间一个 Durable Object</strong>），并用 <strong>WebCrypto 自己实现 Web Push</strong>（VAPID 与 aes128gcm 加密），没有用第三方库。''',
+  '''接入 <strong>AI 配版、AI 说书人顾问、AI 复盘长图</strong>，剧本也可以拍照交给 AI 识别；支持 Claude、OpenAI、Gemini、DeepSeek 等多家模型，<strong>API Key 只存在浏览器里</strong>；用 GitHub Actions 自动部署到 GitHub Pages。''',
+]
+
+[projects.en]
+name = "Storyteller Plus"
+period = "Nov 2026 – Present"
+alt = ["The Storyteller's grimoire on an iPad", "A player's phone: picking players, receiving info, viewing a role", "A player's phone: role sheet, win or loss, and the recap"]
+bullets = [
+  '''Forked the open-source SwiftUI iPad app <a href="https://github.com/txstc55/storytellerplus">txstc55/storytellerplus</a> and <strong>ported it to the web</strong> as a grimoire for in-person <em>Blood on the Clocktower</em> Storytellers (<strong>React 19, TypeScript, Vite, zustand</strong>), covering script import, setup, role dealing, night order, nominations and votes, timers, saves and recaps; it works on phones, tablets and desktops, and ships as a <strong>PWA</strong> that installs to the home screen and <strong>runs offline</strong>.''',
+  '''Added <strong>online rooms for in-person games</strong>: players join on their phones with a room code, and night info, player picks and ability use all go straight to each phone, so nobody has to close their eyes; the relay runs on <strong>Cloudflare Workers + Durable Objects</strong> (WebSocket, <strong>one Durable Object per room</strong>), with <strong>Web Push implemented from scratch on WebCrypto</strong> (VAPID and aes128gcm encryption), no third-party library.''',
+  '''Added <strong>AI setup, an AI Storyteller advisor and AI-written game recaps</strong>, plus script import from a photo; supports Claude, OpenAI, Gemini, DeepSeek and other models, with <strong>API keys kept only in the browser</strong>; deployed to GitHub Pages by GitHub Actions.''',
 ]
 
 [[projects]]

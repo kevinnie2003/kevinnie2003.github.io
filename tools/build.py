@@ -381,6 +381,8 @@ def section_projects(lang, ui, site):
             imgs = pr.get("images", [])
             alts = t.get("alt", [])
             links = f'<a class="btn main" href="{pr["github"]}">GitHub</a>'
+            if pr.get("demo"):
+                links += f'<a class="btn" href="{pr["demo"]}">{esc(ui["project_ui"]["demo"])}</a>'
             if pr.get("post"):
                 links += f'<a class="btn" href="{post_path(pr["post"], lang)}">{esc(ui["project_ui"]["how"])}</a>'
             text = f'<h3>{esc(t["name"])}</h3><p class="when">{esc(t["period"])}</p><ul class="list">{bullets}</ul>'
