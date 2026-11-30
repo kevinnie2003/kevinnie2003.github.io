@@ -58,7 +58,8 @@ def asset_version():
     h = hashlib.sha1()
     for p in sorted((SITE / "assets").glob("*/*.*")):
         if p.suffix in (".css", ".js"):
-            h.update(p.read_bytes())
+            # Git may check these out with CRLF on Windows; hash them as LF so every machine gets the same version
+            h.update(p.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:8]
 
 
@@ -566,7 +567,7 @@ def build_home(lang, site, games, data, posts, version):
 {footer(lang, ui, site['links'], '')}
 """
     out += scripts("", version, site["analytics"]["goatcounter"], forge=True)
-    (SITE / ("index.zh.html" if lang == "zh" else "index.html")).write_text(out, encoding="utf-8")
+    (SITE / ("index.zh.html" if lang == "zh" else "index.html")).write_text(out, encoding="utf-8", newline="\n")
 
 
 # ── posts ────────────────────────────────────────────────────────────────
@@ -645,7 +646,7 @@ def build_post(post, lang, posts, site, version):
     out += scripts(root, version, site["analytics"]["goatcounter"], forge="forge" in widgets, audit="audit" in widgets)
     target = SITE / post_path(slug, lang)
     target.parent.mkdir(exist_ok=True)
-    target.write_text(out, encoding="utf-8")
+    target.write_text(out, encoding="utf-8", newline="\n")
 
 
 # ── feeds and sitemap ────────────────────────────────────────────────────
@@ -677,7 +678,7 @@ def build_feed(lang, site, posts):
   <atom:link href="{URL}{name}" rel="self" type="application/rss+xml" />{items}
 </channel>
 </rss>
-""", encoding="utf-8")
+""", encoding="utf-8", newline="\n")
 
 
 def build_sitemap(posts):
@@ -687,7 +688,7 @@ def build_sitemap(posts):
         for lang in LANGS:
             urls.append((URL + post_path(p[lang]["slug"], lang), p[lang]["meta"]["date"], "0.8" if lang == "en" else "0.7"))
     body = "".join(f"\n  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>" for u, d, pr in urls)
-    (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}\n</urlset>\n', encoding="utf-8")
+    (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}\n</urlset>\n', encoding="utf-8", newline="\n")
 
 
 # ── new post ─────────────────────────────────────────────────────────────
@@ -742,7 +743,7 @@ A closing note, e.g. related posts.
         p = SITE / "content" / "posts" / f"{slug}.{lang}.md"
         if p.exists():
             raise SystemExit(f"{p.name} already exists")
-        p.write_text(text, encoding="utf-8")
+        p.write_text(text, encoding="utf-8", newline="\n")
         print("created", p.relative_to(SITE))
     print(f"Put a 1280x720 cover at assets/img/covers/{slug}.webp, then run: python tools/build.py")
 

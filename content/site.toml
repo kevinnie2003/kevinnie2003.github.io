@@ -416,7 +416,7 @@ demo = "https://kevinnie2003.github.io/botc-storyteller/"
 tags = ["React", "TypeScript", "PWA", "Cloudflare Workers", "Durable Objects", "WebSocket", "Web Push", "LLM"]
 
 [projects.zh]
-name = "说书人"
+name = "血染钟楼 说书人"
 period = "2026.11 – 至今"
 alt = ["iPad 上的说书人魔典", "玩家手机：夜里选人、收信息、看身份", "玩家手机：白天、笔记和角色能力表"]
 bullets = [
