@@ -379,7 +379,7 @@ def section_projects(lang, ui, site):
         bullets = "".join(f"<li>{resolve(b, lang, '')}</li>" for b in t["bullets"])
         chips = f'<div class="chips">{"".join(f"<span>{esc(x)}</span>" for x in pr["tags"])}</div>'
         if pr.get("featured"):
-            imgs = pr.get("images", [])
+            imgs = t.get("images", pr.get("images", []))
             alts = t.get("alt", [])
             links = f'<a class="btn main" href="{pr["github"]}">GitHub</a>'
             if pr.get("demo"):
