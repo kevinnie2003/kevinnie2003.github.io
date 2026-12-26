@@ -410,7 +410,7 @@ bullets = [
 [[projects]]
 id = "storyteller"
 featured = true
-github = "https://github.com/kevinnie2003/botc-storyteller"
+github = "https://github.com/kevinnie2003/trident-botc"
 demo = "https://tridentbotc.com/"
 tags = ["React", "TypeScript", "PWA", "Cloudflare Workers", "Durable Objects", "WebSocket", "Web Push", "LLM"]
 
