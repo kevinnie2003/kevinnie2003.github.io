@@ -31,7 +31,9 @@ Live at **[kevinnie2003.github.io](https://kevinnie2003.github.io)**
 ├── index.html, index.zh.html # generated: English and Chinese homepage
 ├── writing/                  # generated: writing/<slug>.html and <slug>.zh.html
 ├── feed.xml, feed.zh.xml     # generated RSS
-└── sitemap.xml               # generated
+├── sitemap.xml               # generated
+└── botc-storyteller/         # old address of tridentbotc.com: redirects and
+                              #   cache-clearing service workers, do not delete
 ```
 
 Never edit the generated files by hand; change `content/` and rebuild.
